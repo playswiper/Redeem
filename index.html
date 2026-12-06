@@ -2,10 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8c9e8">
-  <meta name="description" content="Thank you for supporting Swiper">
-  <title>Thank You! - Swiper</title>
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
@@ -13,9 +9,14 @@
         document.open();
         document.write('<!doctype html><html><body>THIS PAGE RAN INTO A ERROR</body></html>');
         document.close();
+        window.stop();
       }
     })();
   </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8c9e8">
+  <meta name="description" content="Thank you for supporting Swiper">
+  <title>Thank You! - Swiper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
