@@ -11,7 +11,7 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("purchase") !== "successful") {
         document.open();
-        document.write('<!doctype html><html><head><meta charset="utf-8"><title>Page No Found</title></head><body>This Page Has Ran Into A Error</body></html>');
+        document.write('<!doctype html><html><body>THIS PAGE RAN INTO A ERROR</body></html>');
         document.close();
       }
     })();
@@ -64,7 +64,7 @@
     .back-link:active{transform:translateY(3px);box-shadow:0 3px 0 #0002}
     .foot{margin:20px 0 0;color:#6b626c;font-size:12px}
     @media(max-width:520px){.orb.one{left:-16%;top:5%}.orb.two{right:-15%;top:10%}.orb.three{left:-9%;bottom:3%}.orb.four{right:-12%;bottom:0}.card{border-radius:27px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.fly-emoji,.rainbow-pop{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.fly-emoji{display:none}}
   </style>
 </head>
 <body>
@@ -73,7 +73,6 @@
       <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="orb four"></div>
     </div>
     <div class="balloon-field" id="balloonField" aria-hidden="true"></div>
-    <div class="rainbow-field" id="rainbowField" aria-hidden="true"></div>
     <div class="emoji-field" id="emojiField" aria-hidden="true"></div>
     <section class="card" aria-labelledby="successTitle">
       <div class="party-icon" aria-hidden="true">🎉</div>
@@ -94,16 +93,6 @@
       const balloonField = document.getElementById("balloonField");
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
-      for(let i=0;i<18;i++){
-        const circle=document.createElement("div");
-        circle.className="rainbow-pop";
-        circle.style.setProperty("--rx",Math.random()*96+"%");
-        circle.style.setProperty("--ry",Math.random()*92+"%");
-        circle.style.setProperty("--rs",(38+Math.random()*105)+"px");
-        circle.style.setProperty("--rduration",(4.5+Math.random()*5)+"s");
-        circle.style.setProperty("--rdelay",(-Math.random()*10)+"s");
-        document.getElementById("rainbowField").appendChild(circle);
-      }
       const balloonColors = ["#ff4f9a","#35bfff","#9a72ff","#ffb83e","#43d69a","#ff6b65"];
       for(let i=0;i<18;i++){
         const balloon=document.createElement("div");
