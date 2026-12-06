@@ -25,15 +25,10 @@
     .orb.three{left:16%;bottom:4%;width:clamp(80px,12vw,160px);background:radial-gradient(circle at 30% 25%,#fff 0%,#fff9d7 9%,#ffd35c 48%,#e87929 100%);animation-delay:-7s}
     .orb.four{right:15%;bottom:3%;width:clamp(110px,17vw,215px);background:radial-gradient(circle at 30% 25%,#fff 0%,#f1ffec 8%,#8be28c 48%,#279d78 100%);animation-delay:-2s}
     @keyframes orb-float{0%{transform:translate3d(0,0,-40px) rotateX(0) rotateY(0)}100%{transform:translate3d(28px,-35px,65px) rotateX(24deg) rotateY(35deg)}}
-    .cube{position:absolute;width:var(--cube);height:var(--cube);left:var(--x);top:var(--y);transform-style:preserve-3d;animation:cube-dance var(--speed) linear infinite;animation-delay:var(--delay);opacity:.72}
-    .cube i{position:absolute;inset:0;border:1px solid #ffffffa6;background:linear-gradient(135deg,#ffffffa8,#ffffff16);box-shadow:inset 0 0 20px #ffffff5c,0 8px 25px #493b6b20;backface-visibility:visible}
-    .cube i:nth-child(1){transform:translateZ(calc(var(--cube)/2))}
-    .cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--cube)/2))}
-    .cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--cube)/2))}
-    .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--cube)/2))}
-    .cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--cube)/2))}
-    .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--cube)/2))}
-    @keyframes cube-dance{0%{transform:translate3d(0,0,-80px) rotateX(0) rotateY(0) rotateZ(0)}50%{transform:translate3d(35px,-45px,80px) rotateX(180deg) rotateY(180deg) rotateZ(90deg)}100%{transform:translate3d(-15px,20px,-30px) rotateX(360deg) rotateY(360deg) rotateZ(180deg)}}
+    .rainbow-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:900px}
+    .rainbow-pop{position:absolute;left:var(--rx);top:var(--ry);width:var(--rs);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff3d83,#ffb43c,#fff45c,#52e38d,#39c8ff,#8a65ff,#ff3d83);padding:5px;opacity:0;filter:drop-shadow(0 12px 22px #6244a344);transform-style:preserve-3d;animation:rainbow-pop var(--rduration) cubic-bezier(.2,.75,.25,1) var(--rdelay) infinite}
+    .rainbow-pop:before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffd9 0%,#ffffff70 18%,#ffffff0d 55%,#ffffffa8 100%);border:2px solid #ffffffbd;box-shadow:inset 0 0 22px #ffffffc9,0 0 28px #ffffff70}
+    @keyframes rainbow-pop{0%{opacity:0;transform:translate3d(0,30px,-120px) scale(.05) rotateX(65deg)}12%{opacity:.8;transform:translate3d(0,0,70px) scale(1.08) rotateX(0)}23%{opacity:.62;transform:translate3d(0,-8px,100px) scale(.92) rotateY(24deg)}42%{opacity:.22;transform:translate3d(20px,-28px,20px) scale(1.35) rotateY(85deg)}55%,100%{opacity:0;transform:translate3d(-10px,-45px,-80px) scale(1.65) rotateY(145deg)}}
     .emoji-field{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective:700px}
     .fly-emoji{position:absolute;left:var(--x);top:var(--y);font-family:system-ui,sans-serif;font-size:var(--size);line-height:1;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 9px 7px #31213c35);animation:emoji-flight var(--duration) linear var(--delay) infinite}
     @keyframes emoji-flight{0%{opacity:0;transform:translate3d(0,35vh,-180px) rotateX(0) rotateY(0) rotateZ(-35deg) scale(.45)}8%{opacity:1}25%{transform:translate3d(var(--x1),var(--y1),90px) rotateX(100deg) rotateY(90deg) rotateZ(35deg) scale(1.12)}55%{transform:translate3d(var(--x2),var(--y2),-30px) rotateX(220deg) rotateY(210deg) rotateZ(130deg) scale(.9)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--x3),-125vh,150px) rotateX(390deg) rotateY(360deg) rotateZ(260deg) scale(.65)}}
@@ -54,7 +49,7 @@
     .back-link:active{transform:translateY(3px);box-shadow:0 3px 0 #0002}
     .foot{margin:20px 0 0;color:#6b626c;font-size:12px}
     @media(max-width:520px){.orb.one{left:-16%;top:5%}.orb.two{right:-15%;top:10%}.orb.three{left:-9%;bottom:3%}.orb.four{right:-12%;bottom:0}.card{border-radius:27px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.fly-emoji,.cube{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.fly-emoji,.rainbow-pop{display:none}}
   </style>
 </head>
 <body>
@@ -82,16 +77,15 @@
       const ambient = document.getElementById("ambient");
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
-      for (let i=0;i<10;i++) {
-        const cube=document.createElement("div");
-        cube.className="cube";
-        cube.style.setProperty("--cube",(22+Math.random()*42)+"px");
-        cube.style.setProperty("--x",Math.random()*100+"%");
-        cube.style.setProperty("--y",Math.random()*100+"%");
-        cube.style.setProperty("--speed",(12+Math.random()*18)+"s");
-        cube.style.setProperty("--delay",(-Math.random()*20)+"s");
-        for(let f=0;f<6;f++) cube.appendChild(document.createElement("i"));
-        ambient.appendChild(cube);
+      for(let i=0;i<18;i++){
+        const circle=document.createElement("div");
+        circle.className="rainbow-pop";
+        circle.style.setProperty("--rx",Math.random()*96+"%");
+        circle.style.setProperty("--ry",Math.random()*92+"%");
+        circle.style.setProperty("--rs",(38+Math.random()*105)+"px");
+        circle.style.setProperty("--rduration",(4.5+Math.random()*5)+"s");
+        circle.style.setProperty("--rdelay",(-Math.random()*10)+"s");
+        rainbowField.appendChild(circle);
       }
       for(let i=0;i<42;i++){
         const item=document.createElement("span");
