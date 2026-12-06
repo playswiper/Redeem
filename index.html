@@ -76,19 +76,6 @@
   </main>
   <script>
     (() => {
-      const params = new URLSearchParams(location.search);
-      const isSuccess = params.get("purchase") === "successful";
-      if (!isSuccess) {
-        document.title = "Redeem - Swiper";
-        document.getElementById("successTitle").textContent = "Not available right now.";
-        document.querySelector(".eyebrow").textContent = "SWIPER REDEEM";
-        document.querySelector(".subtitle").textContent = "This page is not currently available.";
-        document.querySelector(".message").textContent = "If you have completed a purchase, please return using the confirmation link from your checkout.";
-        document.querySelector(".emoji-row").hidden = true;
-        document.querySelector(".party-icon").textContent = "🛍️";
-        document.querySelector(".back-link").textContent = "Return to Swiper";
-        return;
-      }
       document.title = "Thank You! - Swiper";
       const field = document.getElementById("emojiField");
       const emojis = ["🎉","🎈","🎊","🎁","🥳","😊","🪩"];
