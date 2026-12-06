@@ -73,6 +73,7 @@
       <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="orb four"></div>
     </div>
     <div class="balloon-field" id="balloonField" aria-hidden="true"></div>
+    <div class="rainbow-field" id="rainbowField" aria-hidden="true"></div>
     <div class="emoji-field" id="emojiField" aria-hidden="true"></div>
     <section class="card" aria-labelledby="successTitle">
       <div class="party-icon" aria-hidden="true">🎉</div>
@@ -101,7 +102,7 @@
         circle.style.setProperty("--rs",(38+Math.random()*105)+"px");
         circle.style.setProperty("--rduration",(4.5+Math.random()*5)+"s");
         circle.style.setProperty("--rdelay",(-Math.random()*10)+"s");
-        document.querySelector(".rainbow-field").appendChild(circle);
+        document.getElementById("rainbowField").appendChild(circle);
       }
       const balloonColors = ["#ff4f9a","#35bfff","#9a72ff","#ffb83e","#43d69a","#ff6b65"];
       for(let i=0;i<18;i++){
